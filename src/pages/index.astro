@@ -1,0 +1,121 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import NoticeBanner from "../components/NoticeBanner.astro";
+import PriceCard from "../components/PriceCard.astro";
+import ContactForm from "../components/ContactForm.astro";
+---
+
+<Layout title="Kmetija zdravega razuma – Sveža kokošja jajca iz pašne reje">
+  <SiteHeader slot="header" />
+  <NoticeBanner />
+
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0">
+      <img
+        src="/images/hero.jpg"
+        alt="Kmetija zdravega razuma — pašna reja kokoši"
+        class="h-full w-full object-cover"
+        loading="eager"
+      />
+      <div class="absolute inset-0 bg-forest/55"></div>
+    </div>
+
+    <div class="section-container relative py-24 sm:py-32">
+      <div class="max-w-2xl text-cream">
+        <p class="mb-3 text-sm font-medium uppercase tracking-widest text-cream/90">
+          Sveža, domača
+        </p>
+        <h1 class="text-4xl font-serif leading-tight text-white sm:text-5xl lg:text-6xl">
+          jajca s pašne reje
+        </h1>
+        <p class="mt-6 text-lg text-cream/95">
+          Kakovost za ceno, ki je ni v trgovini!
+        </p>
+        <p class="mt-4 text-cream/85">
+          Kmetija zdravega razuma · Sedraž 35, Laško
+        </p>
+        <a
+          href="#kontakt"
+          class="mt-8 inline-flex rounded-full bg-sage px-6 py-3 text-sm font-semibold text-white shadow-soft transition hover:bg-sage-light"
+        >
+          Naročite ali se prijavite
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-container py-16 sm:py-20">
+    <div class="mx-auto max-w-3xl text-center">
+      <h2 class="section-title">O kmetiji</h2>
+      <p class="text-lg leading-relaxed text-earth/90">
+        Za najboljšo kakovost jajc kokoši potrebujejo celodneven dostop do pašnika
+        z raznolikim rastlinjem in žuželkami, kjer pridobijo vitamine in minerale,
+        ki so potrebni za zdrava in hranilna jajca. Prav takšno okolje jim
+        zagotavljamo na Kmetiji zdravega razuma.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-white/60 py-16 sm:py-20">
+    <div class="section-container">
+      <h2 class="section-title">Cenik</h2>
+      <div class="mx-auto grid max-w-3xl gap-6 sm:grid-cols-2">
+        <PriceCard
+          price="3,50 €"
+          title="10 jajc (M)"
+          description="Vsaj 530 g neto"
+        />
+        <PriceCard
+          price="1,50 €"
+          title="10 manjših jajc (S)"
+          description="Vsaj 450 g neto"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-container py-16 sm:py-20">
+    <h2 class="section-title">Dostava in prevzem</h2>
+    <div class="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
+      <article class="card">
+        <h3 class="text-xl font-serif text-forest">Brezplačna dostava</h3>
+        <p class="mt-4 leading-relaxed text-earth/90">
+          Hrastnik, Rimske Toplice, Laško, Celje, Sl. Konjice, Sl. Bistrica.
+        </p>
+      </article>
+      <article class="card">
+        <h3 class="text-xl font-serif text-forest">Osebni prevzem</h3>
+        <p class="mt-4 leading-relaxed text-earth/90">
+          Osebni prevzem je možen po dogovoru, tudi brezstično. Pred prevzemom
+          sporočite dan in količino prevzema, najraje na SMS.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="bg-sage/5 py-16 sm:py-20">
+    <div class="section-container">
+      <div class="mx-auto max-w-xl text-center">
+        <h2 class="section-title">Kontakt</h2>
+        <p class="text-lg text-earth/90">
+          GSM:
+          <a
+            href="tel:+38640518325"
+            class="font-semibold text-sage underline-offset-4 hover:underline"
+          >
+            040-518-325
+          </a>
+          – Blaž
+        </p>
+      </div>
+
+      <div class="mx-auto mt-10 max-w-3xl">
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+
+  <SiteFooter slot="footer" />
+</Layout>

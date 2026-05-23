@@ -1,0 +1,75 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { getNewsSlug } from "../../utils/news";
+
+const posts = (await getCollection("novice")).sort(
+  (first, second) => second.data.date.valueOf() - first.data.date.valueOf(),
+);
+
+const dateFormatter = new Intl.DateTimeFormat("sl-SI", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+---
+
+<Layout
+  title="Novice – Kmetija zdravega razuma"
+  description="Obvestila in novice s Kmetije zdravega razuma."
+>
+  <SiteHeader slot="header" />
+
+  <section class="section-container py-16 sm:py-20">
+    <div class="mx-auto max-w-3xl text-center">
+      <h1 class="text-4xl font-serif text-forest sm:text-5xl">Novice</h1>
+      <p class="mt-4 text-lg text-earth/80">
+        Kratka obvestila o dostavi, razpoložljivosti in dogajanju na kmetiji.
+      </p>
+    </div>
+
+    {
+      posts.length === 0 ? (
+        <p class="mt-12 text-center text-earth/70">Trenutno ni objavljenih novic.</p>
+      ) : (
+        <ul class="mx-auto mt-12 grid max-w-3xl gap-6">
+          {posts.map((post) => (
+            <li>
+              <article class="card transition hover:shadow-md">
+                <time
+                  datetime={post.data.date.toISOString()}
+                  class="text-sm font-medium text-sage"
+                >
+                  {dateFormatter.format(post.data.date)}
+                </time>
+                <h2 class="mt-2 text-2xl font-serif text-forest">
+                  <a
+                    href={`/novice/${getNewsSlug(post.id)}/`}
+                    class="underline-offset-4 hover:underline"
+                  >
+                    {post.data.title}
+                  </a>
+                </h2>
+                {post.data.excerpt && (
+                  <p class="mt-3 leading-relaxed text-earth/85">
+                    {post.data.excerpt}
+                  </p>
+                )}
+                <a
+                  href={`/novice/${getNewsSlug(post.id)}/`}
+                  class="mt-4 inline-flex text-sm font-semibold text-sage hover:text-forest"
+                >
+                  Preberi več →
+                </a>
+              </article>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </section>
+
+  <SiteFooter slot="footer" />
+</Layout>

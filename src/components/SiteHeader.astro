@@ -1,0 +1,50 @@
+---
+const navItems = [
+  { href: "/", label: "Domov" },
+  { href: "/novice", label: "Novice" },
+  { href: "/galerija", label: "Galerija" },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 border-b border-sage/10 bg-cream/95 backdrop-blur-sm">
+  <div class="section-container flex items-center justify-between py-4">
+    <a href="/" class="group flex flex-col gap-0.5">
+      <span class="font-serif text-xl text-forest transition-colors group-hover:text-sage sm:text-2xl">
+        Kmetija zdravega razuma
+      </span>
+      <span class="text-sm text-earth/70">Sedraž 35, Laško</span>
+    </a>
+
+    <nav aria-label="Glavna navigacija">
+      <ul class="flex items-center gap-1 sm:gap-2">
+        {
+          navItems.map((item) => {
+            const isActive =
+              item.href === "/"
+                ? currentPath === "/"
+                : currentPath.startsWith(item.href);
+
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  class:list={[
+                    "rounded-full px-3 py-2 text-sm font-medium transition-colors sm:px-4",
+                    isActive
+                      ? "bg-sage text-white"
+                      : "text-earth hover:bg-sage/10 hover:text-forest",
+                  ]}
+                  aria-current={isActive ? "page" : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

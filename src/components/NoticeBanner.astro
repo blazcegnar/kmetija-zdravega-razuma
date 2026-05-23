@@ -1,0 +1,20 @@
+---
+import obvestilo from "../data/obvestilo.json";
+---
+
+{
+  obvestilo.prikazi && (
+    <div
+      class="border-b border-amber-200/60 bg-amber-50/90"
+      role="status"
+      aria-live="polite"
+    >
+      <div class="section-container py-4">
+        <p class="text-center text-sm text-earth sm:text-base">
+          <span class="font-semibold text-forest">Obvestilo:</span>{" "}
+          {obvestilo.besedilo}
+        </p>
+      </div>
+    </div>
+  )
+}

@@ -1,0 +1,48 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { getGalleryImages } from "../utils/gallery";
+
+const images = getGalleryImages();
+---
+
+<Layout
+  title="Galerija – Kmetija zdravega razuma"
+  description="Fotografije s Kmetije zdravega razuma."
+>
+  <SiteHeader slot="header" />
+
+  <section class="section-container py-16 sm:py-20">
+    <div class="mx-auto max-w-3xl text-center">
+      <h1 class="text-4xl font-serif text-forest sm:text-5xl">Galerija</h1>
+      <p class="mt-4 text-lg text-earth/80">
+        Trenutki s kmetije — pašnik, kokoši in domače jajca.
+      </p>
+    </div>
+
+    {
+      images.length === 0 ? (
+        <p class="mt-12 text-center text-earth/70">
+          V mapo <code class="rounded bg-white px-2 py-1 text-sm">public/galerija/</code>{" "}
+          dodajte slike (.jpg, .png ali .webp) in ponovno zgradite stran.
+        </p>
+      ) : (
+        <ul class="mx-auto mt-12 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {images.map((imagePath) => (
+            <li class="overflow-hidden rounded-2xl border border-sage/10 bg-white shadow-soft">
+              <img
+                src={imagePath}
+                alt="Fotografija s Kmetije zdravega razuma"
+                class="aspect-[4/3] h-full w-full object-cover transition duration-300 hover:scale-[1.02]"
+                loading="lazy"
+              />
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </section>
+
+  <SiteFooter slot="footer" />
+</Layout>
